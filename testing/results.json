@@ -1,0 +1,442 @@
+[
+ {
+  "id": "UT-01",
+  "level": "Unit",
+  "objective": "Eligibility: donor 17 years old is rejected",
+  "inputs": "age = 17, no donation",
+  "expected": "(False, 'Under 18 years old')",
+  "actual": "(False, 'Under 18 years old')",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "UT-02",
+  "level": "Unit",
+  "objective": "Eligibility: lower age boundary 18 is accepted",
+  "inputs": "age = 18, no donation",
+  "expected": "(True, 'Eligible')",
+  "actual": "(True, 'Eligible')",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "UT-03",
+  "level": "Unit",
+  "objective": "Eligibility: upper age boundary 60 is accepted",
+  "inputs": "age = 60, no donation",
+  "expected": "(True, 'Eligible')",
+  "actual": "(True, 'Eligible')",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "UT-04",
+  "level": "Unit",
+  "objective": "Eligibility: donor 61 years old is rejected",
+  "inputs": "age = 61, no donation",
+  "expected": "(False, 'Over 60 years old')",
+  "actual": "(False, 'Over 60 years old')",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "UT-05",
+  "level": "Unit",
+  "objective": "Eligibility: 89 days since last donation is rejected",
+  "inputs": "age 30, last donation 89 days ago",
+  "expected": "Not eligible, shows date to donate again",
+  "actual": "(False, 'Can donate again from 22 Dec 2026')",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "UT-06",
+  "level": "Unit",
+  "objective": "Eligibility: exactly 90 days since last donation is accepted",
+  "inputs": "age 30, last donation 90 days ago",
+  "expected": "(True, 'Eligible')",
+  "actual": "(True, 'Eligible')",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "UT-07",
+  "level": "Unit",
+  "objective": "Compatibility: O- can receive only from O-",
+  "inputs": "recipient group O-",
+  "expected": "['O-']",
+  "actual": "['O-']",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "UT-08",
+  "level": "Unit",
+  "objective": "Compatibility: AB+ can receive from all 8 groups",
+  "inputs": "recipient group AB+",
+  "expected": "8 donor groups",
+  "actual": "8 groups: ['AB+', 'AB-', 'A+', 'A-', 'B+', 'B-', 'O+', 'O-']",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "UT-09",
+  "level": "Unit",
+  "objective": "Stock status: 7 units is Low",
+  "inputs": "units = 7",
+  "expected": "Low",
+  "actual": "Low",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "UT-10",
+  "level": "Unit",
+  "objective": "Stock status: 8 and 15 units are Medium",
+  "inputs": "units = 8 and 15",
+  "expected": "Medium, Medium",
+  "actual": "Medium, Medium",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "UT-11",
+  "level": "Unit",
+  "objective": "Stock status: 16 units is Sufficient",
+  "inputs": "units = 16",
+  "expected": "Sufficient",
+  "actual": "Sufficient",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "UT-12",
+  "level": "Unit",
+  "objective": "Phone validation: valid 10-digit number starting 98",
+  "inputs": "9812345678",
+  "expected": "True",
+  "actual": "True",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "UT-13",
+  "level": "Unit",
+  "objective": "Phone validation: wrong length and wrong prefix are rejected",
+  "inputs": "'981234567' (9 digits), '9612345678'",
+  "expected": "False, False",
+  "actual": "(False, False)",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "UT-14",
+  "level": "Unit",
+  "objective": "Phone validation: letters are rejected",
+  "inputs": "'98123abc78'",
+  "expected": "False",
+  "actual": "False",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "UT-15",
+  "level": "Unit",
+  "objective": "Search filter: exact group listed before compatible groups",
+  "inputs": "recipient A+, compatible = on",
+  "expected": "First result has blood group A+",
+  "actual": "['A+', 'O-']",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "IT-01",
+  "level": "Integration",
+  "objective": "add_donor saves a donor and returns a generated ID",
+  "inputs": "New donor with phone 9800000001",
+  "expected": "Row saved with an integer donor_id",
+  "actual": "donor_id = 100, name = Test Donor",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "IT-02",
+  "level": "Integration",
+  "objective": "Database rejects a duplicate phone number (UNIQUE)",
+  "inputs": "Insert second donor with phone 9800000001",
+  "expected": "psycopg2 UniqueViolation",
+  "actual": "UniqueViolation",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "IT-03",
+  "level": "Integration",
+  "objective": "Database rejects an invalid blood group (CHECK)",
+  "inputs": "Insert donor with blood group 'X+'",
+  "expected": "psycopg2 CheckViolation",
+  "actual": "CheckViolation",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "IT-04",
+  "level": "Integration",
+  "objective": "Database rejects a donor under 18 (CHECK on age)",
+  "inputs": "Insert donor with age 16",
+  "expected": "psycopg2 CheckViolation",
+  "actual": "CheckViolation",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "IT-05",
+  "level": "Integration",
+  "objective": "delete_donor removes the donor and their donation records",
+  "inputs": "Delete a donor that has donations",
+  "expected": "Donor and donations gone, no foreign key error",
+  "actual": "1 donation(s) before, 0 record(s) left",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "IT-06",
+  "level": "Integration",
+  "objective": "add_request saves a Pending request",
+  "inputs": "Patient 'Sita Rai', O+, 2 units, blood bank 1",
+  "expected": "Row with status Pending and a request_id",
+  "actual": "request_id = 16, status = Pending",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "IT-07",
+  "level": "Integration",
+  "objective": "set_request_status updates the status",
+  "inputs": "Mark the new request Completed",
+  "expected": "status = Completed, function returns True",
+  "actual": "returned True, status = Completed",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "IT-08",
+  "level": "Integration",
+  "objective": "Database rejects a request for a missing blood bank (foreign key)",
+  "inputs": "bloodbank_id = 99999",
+  "expected": "psycopg2 ForeignKeyViolation",
+  "actual": "ForeignKeyViolation",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "IT-09",
+  "level": "Integration",
+  "objective": "Search logic works on rows read from the database",
+  "inputs": "Blood group O+, all eligible donors",
+  "expected": "Every result has group O+ and is eligible",
+  "actual": "4 donor(s)",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-01",
+  "level": "System",
+  "objective": "Home page loads with dashboard statistics",
+  "inputs": "GET /",
+  "expected": "HTTP 200 and the project name on the page",
+  "actual": "HTTP 200",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-02",
+  "level": "System",
+  "objective": "Register a valid donor",
+  "inputs": "Valid form, phone 9841000001",
+  "expected": "Success message and donor saved with title-cased name",
+  "actual": "Success message shown; saved as Ram Bahadur Thapa",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-03",
+  "level": "System",
+  "objective": "Registration rejects an age of 17",
+  "inputs": "age = 17",
+  "expected": "Message: Donors must be between 18 and 60 years old.",
+  "actual": "Age message shown",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-04",
+  "level": "System",
+  "objective": "Registration rejects a duplicate phone number",
+  "inputs": "Same phone 9841000001 again",
+  "expected": "Message: This phone number is already registered.",
+  "actual": "Duplicate message shown",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-05",
+  "level": "System",
+  "objective": "Registration rejects an invalid phone number",
+  "inputs": "phone = 1234567890",
+  "expected": "Phone format message",
+  "actual": "Phone message shown",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-06",
+  "level": "System",
+  "objective": "Registration rejects a future last donation date",
+  "inputs": "Last donation date = tomorrow",
+  "expected": "Message: Last donation date cannot be in the future.",
+  "actual": "Future-date message shown",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-07",
+  "level": "System",
+  "objective": "Search by blood group and city",
+  "inputs": "blood_group=O+, city=Kathmandu",
+  "expected": "Results page lists donors; no other group appears",
+  "actual": "HTTP page loaded; 1 O+ donor(s) in Kathmandu in the database",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-08",
+  "level": "System",
+  "objective": "Compatible search adds other groups",
+  "inputs": "blood_group=A+, compatible=on",
+  "expected": "Compatible groups (O-, O+, A-) can appear",
+  "actual": "3 exact vs 10 with compatible groups",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-09",
+  "level": "System",
+  "objective": "Show-all option reveals ineligible donors with a reason",
+  "inputs": "Register donor who gave blood 10 days ago, then search with show_all=on",
+  "expected": "Default search hides the donor; show-all lists them with 'Can donate again from'",
+  "actual": "Hidden by default; shown with reason when show_all is on",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-10",
+  "level": "System",
+  "objective": "Submit a valid blood request",
+  "inputs": "Patient 'Sita Rai', O+, 2 units, blood bank 1",
+  "expected": "Message: Request #n submitted. n eligible donor(s) match.",
+  "actual": "Confirmation shown",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-11",
+  "level": "System",
+  "objective": "Blood request rejects 11 units",
+  "inputs": "units_required = 11",
+  "expected": "Message: Units required must be between 1 and 10.",
+  "actual": "Units message shown",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-12",
+  "level": "System",
+  "objective": "Requests page filters by status",
+  "inputs": "GET /requests?status=Pending",
+  "expected": "Only Pending rows listed; Completed rows hidden",
+  "actual": "All: 7 pending, 9 completed. Pending filter: 7 pending, 0 completed",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-13",
+  "level": "System",
+  "objective": "Admin page is protected when logged out",
+  "inputs": "GET /admin without login",
+  "expected": "Redirect to login with 'Please log in as admin first.'",
+  "actual": "Redirected to login",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-14",
+  "level": "System",
+  "objective": "Admin login rejects a wrong password",
+  "inputs": "password = wrong",
+  "expected": "Message: Wrong password.",
+  "actual": "Wrong password message shown",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-15",
+  "level": "System",
+  "objective": "Admin can log in and complete a request",
+  "inputs": "Correct password, then complete the newest Pending request",
+  "expected": "Messages: Logged in as admin. and Request #n marked Completed.",
+  "actual": "Logged in; request #16 completed",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-16",
+  "level": "System",
+  "objective": "Admin can delete a donor",
+  "inputs": "Delete donor 9841000001 as admin",
+  "expected": "Message: Deleted donor Ram Bahadur Thapa. Donor no longer in database",
+  "actual": "Deleted message shown; donor still exists: False",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-17",
+  "level": "System",
+  "objective": "Stock page shows Low, Medium and Sufficient labels",
+  "inputs": "GET /stock",
+  "expected": "All three labels appear for the sample data",
+  "actual": "Found: Low, Medium, Sufficient",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-18",
+  "level": "System",
+  "objective": "SQL injection in the city field has no effect",
+  "inputs": "city = ' OR '1'='1'; DROP TABLE donor;--",
+  "expected": "Page loads, donor table still has rows",
+  "actual": "HTTP 200; donors before 16, after 16",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-19",
+  "level": "System",
+  "objective": "Script tags in form input are escaped",
+  "inputs": "Patient name <script>alert(1)</script>",
+  "expected": "Script tag shown as text, not executed",
+  "actual": "Escaped",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ },
+ {
+  "id": "ST-20",
+  "level": "System",
+  "objective": "Pages respond in under 2 seconds",
+  "inputs": "GET /, /search, /requests, /stock",
+  "expected": "Each response time below 2.0 s",
+  "actual": "0.006s, 0.002s, 0.005s, 0.004s",
+  "status": "Pass",
+  "executed": "2026-12-21 16:05"
+ }
+]
