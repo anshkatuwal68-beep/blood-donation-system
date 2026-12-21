@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant A as Flask app<br/>(app.py)
+    participant D as Data layer<br/>(data.py)
+    participant DB as PostgreSQL
+
+    V->>A: POST /register (form data)
+    A->>A: Validate age, phone, date, group
+    A->>D: phone_exists(phone)
+    D->>DB: SELECT donor with this phone
+    DB-->>D: matching rows
+    D-->>A: true or false
+    alt any validation error
+        A-->>V: Show error messages and keep the form
+    else all data valid
+        A->>D: add_donor(donor)
+        D->>DB: INSERT donor
+        DB-->>D: donor_id
+        D-->>A: donor saved
+        A-->>V: Redirect with success message
+    end

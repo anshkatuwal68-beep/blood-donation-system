@@ -1,0 +1,33 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser
+    participant A as Flask app<br/>(app.py)
+    participant D as Data layer<br/>(data.py)
+    participant L as Rules<br/>(logic.py)
+    participant DB as PostgreSQL
+
+    V->>B: Fill in the form and press Submit
+    B->>A: POST /request (form data)
+    A->>A: Validate the inputs
+    alt inputs are invalid
+        A-->>B: Show error messages
+        B-->>V: Form with errors
+    else inputs are valid
+        A->>D: get_bank(bloodbank_id)
+        D->>DB: SELECT blood bank by id
+        DB-->>D: blood bank row
+        D-->>A: blood bank
+        A->>D: add_request(request with status Pending)
+        D->>DB: INSERT request (Pending)
+        DB-->>D: new request_id
+        D-->>A: request saved
+        A->>D: get_donors()
+        D->>DB: SELECT all donors
+        DB-->>D: donor rows
+        D-->>A: donors
+        A->>L: find_donors(donors, group, include_compatible)
+        L-->>A: eligible matching donors
+        A-->>B: Redirect to Find Donors page
+        B-->>V: List of matching donors
+    end
