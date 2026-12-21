@@ -1,0 +1,109 @@
+# TRELLO CARDS. Paste each block into Trello: open a list > 'Add a card' > paste the lines. Trello offers to create one card per line.
+# Lists to create (in this order): Product Backlog | Sprint 2 To Do | Sprint 2 In Progress | Testing | Done (Sprint 1) | Sprint 3 Planned
+
+## LABELS: red = Must, yellow = Should, green = Could, blue = Technical, purple = Bug, grey = Spike
+
+## ---- Paste into 'Done (Sprint 1)' ----
+US-01 Register as a donor [5]
+US-02 Search donors by blood group and city [5]
+US-03 Show only eligible donors [3]
+US-05 Submit a blood request [5]
+US-08 Administer requests and donors [5]
+US-04 Include compatible blood groups [3]
+US-06 Track blood requests [2]
+US-07 View blood stock [3]
+TS-01 Design the PostgreSQL schema [5]
+TS-02 Data-access layer [3]
+BUG-01 Blood group typed in lower case is missed by search [1]
+BUG-02 Invalid phone number stored for a donor [1]
+BUG-03 Duplicate key error when adding new records [1]
+SP-01 Compare hosting options [2]
+
+## ---- Paste into 'Sprint 2 In Progress' ----
+TS-03 Deploy the website online [5]
+
+## ---- Paste into 'Sprint 3 Planned' ----
+US-10 Donor login and profile update [5]
+US-09 Alert matching donors by SMS or email [8]
+TS-04 Harden security [3]
+
+## ---- Paste into 'Sprint 2 To Do' (task cards) ----
+S2-06 Create the Trello board, cards and labels; capture screenshots (Scrum Master, due 2026-12-22)
+S2-07 Create the GitHub repository; commits, a branch and a merged pull request (Scrum Master, due 2026-12-23)
+S2-09 Run user acceptance testing with three classmates and record results (QA Tester, due 2026-12-28)
+S2-11 Prepare the presentation and rehearse the live demo (Scrum Master, due 2027-01-02)
+S2-12 Sprint 2 review and retrospective (Scrum Master, due 2027-01-03)
+
+## ---- Card descriptions: open each card and paste ----
+
+### US-01 Register as a donor [5]  | label: Must  | owner role: Developer
+As a blood donor, I want to register my details (name, age, gender, blood group, phone, city, last donation date) so that people who need blood can find me.
+Acceptance criteria: Form validates age 18-60 and a 10-digit Nepali mobile number (97/98); duplicate phone numbers are rejected; a success message is shown; the record is saved in the database.
+
+### US-02 Search donors by blood group and city [5]  | label: Must  | owner role: Developer
+As a patient's relative, I want to search donors by blood group and city so that I can contact a suitable donor quickly.
+Acceptance criteria: Results show name, blood group, city, phone, last donation and status; city search is partial and not case-sensitive; the number of donors found is shown; a helpful message appears when nothing matches.
+
+### US-03 Show only eligible donors [3]  | label: Must  | owner role: Developer
+As a patient's relative, I want only eligible donors to be shown so that I do not waste time calling people who cannot donate.
+Acceptance criteria: Donors under 18, over 60, or who donated less than 90 days ago are hidden by default; a checkbox shows them with the reason and the date they can donate again.
+
+### US-05 Submit a blood request [5]  | label: Must  | owner role: Developer
+As a patient's relative, I want to submit a blood request (patient name, blood group, units, blood bank) so that the blood bank can see the need.
+Acceptance criteria: Patient name, blood group, 1-10 units and an existing blood bank are required; the request is saved as Pending with today's date; matching eligible donors are shown after submitting.
+
+### US-08 Administer requests and donors [5]  | label: Must  | owner role: Developer
+As an administrator, I want to log in and complete or cancel requests and delete donors so that the data stays accurate.
+Acceptance criteria: Admin pages need a password; a wrong password is rejected; completing or cancelling a request updates its status; deleting a donor also removes that donor's donation records; every action shows a confirmation message.
+
+### US-04 Include compatible blood groups [3]  | label: Should  | owner role: Developer
+As a patient's relative, I want to include compatible blood groups so that I have more donors to choose from.
+Acceptance criteria: A checkbox adds donors of compatible groups (for example O- can give to everyone); exact matches are listed first; the page explains which groups can donate to the selected group.
+
+### US-06 Track blood requests [2]  | label: Should  | owner role: Developer
+As a user, I want to see all blood requests and filter them by status so that I can follow their progress.
+Acceptance criteria: Requests are listed newest first with patient, group, units, blood bank, date and status; tabs filter All, Pending, Completed and Cancelled.
+
+### US-07 View blood stock [3]  | label: Should  | owner role: Developer
+As a user, I want to see blood stock for each blood bank with a Low, Medium or Sufficient label so that I know where blood is available.
+Acceptance criteria: The stock page lists blood bank, city, group and units; fewer than 8 units is Low, 8 to 15 is Medium, more than 15 is Sufficient; the home page shows totals per group and highlights groups running low.
+
+### US-10 Donor login and profile update [5]  | label: Could  | owner role: Developer
+As a donor, I want to log in and update my details and last donation date so that my information stays correct.
+Acceptance criteria: Donors have an account; they can edit their own record; they cannot edit other donors; passwords are stored as hashes.
+
+### US-09 Alert matching donors by SMS or email [8]  | label: Could  | owner role: Developer
+As a patient's relative, I want matching donors to be alerted automatically when I post a request so that help arrives faster.
+Acceptance criteria: When a request is saved, eligible donors of compatible groups in the same city receive a message; donors can opt out; sent messages are logged.
+
+### TS-01 Design the PostgreSQL schema [5]  | label: Technical  | owner role: Developer
+Design five tables (Donor, BloodBank, BloodStock, Donation, BloodRequest) with primary keys, foreign keys and constraints.
+Acceptance criteria: All tables created; blood group CHECK constraints; unique phone numbers; age at least 18; foreign keys between tables; sample data loaded.
+
+### TS-02 Data-access layer [3]  | label: Technical  | owner role: Developer
+Separate the website pages from SQL by putting all queries in one data module that uses parameterised statements.
+Acceptance criteria: Pages call data functions only; all SQL uses placeholders; the same code can later connect to a hosted database through DATABASE_URL.
+
+### TS-03 Deploy the website online [5]  | label: Technical  | owner role: Developer
+Host the website and a PostgreSQL database in the cloud so that anyone can open the system from a link.
+Acceptance criteria: Public URL works; data survives restarts; secrets are stored in environment variables and not in the code.
+
+### TS-04 Harden security [3]  | label: Technical  | owner role: Developer
+Add CSRF protection to forms and store the admin password as a hash; show donor phone numbers only to verified requesters.
+Acceptance criteria: Forms reject requests without a valid token; no plain-text password in the code; phone numbers are hidden from anonymous visitors.
+
+### BUG-01 Blood group typed in lower case is missed by search [1]  | label: Bug  | owner role: QA Tester
+A donor saved as 'o+' was not found when searching 'O+'.
+Acceptance criteria: All blood groups are stored in upper case and the database rejects any other spelling.
+
+### BUG-02 Invalid phone number stored for a donor [1]  | label: Bug  | owner role: QA Tester
+One donor record contained letters inside the phone number.
+Acceptance criteria: The record is corrected and the registration form rejects numbers that are not 10 digits starting with 97 or 98.
+
+### BUG-03 Duplicate key error when adding new records [1]  | label: Bug  | owner role: QA Tester
+Records inserted with hand-typed IDs left the database counters behind, so the next automatic ID collided.
+Acceptance criteria: Identity columns and synchronised counters let the website add donors and requests without errors.
+
+### SP-01 Compare hosting options [2]  | label: Spike  | owner role: Scrum Master
+Research Render and Vercel for hosting a Flask and PostgreSQL application.
+Acceptance criteria: Decision recorded: use Render with a hosted PostgreSQL database, because Vercel runs short-lived serverless functions that do not keep in-memory data.
