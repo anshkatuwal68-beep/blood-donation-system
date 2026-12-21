@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Blood Stock{% endblock %}
+{% block content %}
+<h1>Blood Stock</h1>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Blood bank</th><th>City</th><th>Blood group</th><th>Units</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td>{{ r.bank.bloodbank_name }}</td>
+        <td>{{ r.bank.city }}</td>
+        <td><span class="pill">{{ r.blood_group }}</span></td>
+        <td>{{ r.available_units }}</td>
+        <td><span class="badge stock-{{ r.status|lower }}">{{ r.status }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="muted">Low: under 8 units &middot; Medium: 8 to 15 units &middot; Sufficient: more than 15 units.</p>
+{% endblock %}

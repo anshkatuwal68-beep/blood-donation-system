@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>One donation can save up to three lives.</h1>
+  <p>Register as a donor, find eligible donors by blood group and city, or post an urgent blood request.</p>
+  <div class="hero-actions">
+    <a class="btn" href="{{ url_for('register') }}">Become a Donor</a>
+    <a class="btn btn-outline" href="{{ url_for('blood_request') }}">Request Blood</a>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><div class="num">{{ stats.donors }}</div><div class="label">Registered donors</div></div>
+  <div class="stat"><div class="num">{{ stats.eligible }}</div><div class="label">Eligible to donate today</div></div>
+  <div class="stat"><div class="num">{{ stats.pending }}</div><div class="label">Pending requests</div></div>
+  <div class="stat"><div class="num">{{ stats.units }}</div><div class="label">Units in stock</div></div>
+</section>
+
+<section class="card">
+  <h2>Blood stock by group</h2>
+  <div class="groups">
+    {% for g, units in totals.items() %}
+      <div class="group {{ status_of(units)|lower }}">
+        <div class="g-name">{{ g }}</div>
+        <div class="g-units">{{ units }} units</div>
+      </div>
+    {% endfor %}
+  </div>
+  {% if low_groups %}
+    <p class="muted">Groups running low: <strong>{{ low_groups|join(', ') }}</strong>. If you are one of these, please consider donating.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Who can donate?</h2>
+  <ul class="plain">
+    <li>Age between 18 and 60 years.</li>
+    <li>At least 3 months since your last donation.</li>
+    <li>In good health on the day of donation.</li>
+  </ul>
+</section>
+{% endblock %}

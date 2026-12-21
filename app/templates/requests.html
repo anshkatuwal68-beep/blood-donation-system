@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Blood Requests{% endblock %}
+{% block content %}
+<h1>Blood Requests</h1>
+<div class="tabs">
+  <a href="{{ url_for('requests_list') }}" class="{{ 'active' if not status }}">All</a>
+  <a href="{{ url_for('requests_list', status='Pending') }}" class="{{ 'active' if status == 'Pending' }}">Pending</a>
+  <a href="{{ url_for('requests_list', status='Completed') }}" class="{{ 'active' if status == 'Completed' }}">Completed</a>
+  <a href="{{ url_for('requests_list', status='Cancelled') }}" class="{{ 'active' if status == 'Cancelled' }}">Cancelled</a>
+</div>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>#</th><th>Patient</th><th>Blood group</th><th>Units</th><th>Blood bank</th><th>Date</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td>{{ r.request_id }}</td>
+        <td>{{ r.patient_name }}</td>
+        <td><span class="pill">{{ r.blood_group }}</span></td>
+        <td>{{ r.units_required }}</td>
+        <td>{{ banks[r.bloodbank_id].bloodbank_name }}</td>
+        <td>{{ r.request_date.strftime('%d %b %Y') }}</td>
+        <td><span class="badge {{ r.status|lower }}">{{ r.status }}</span></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="muted">No requests found.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

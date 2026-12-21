@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Become a Donor{% endblock %}
+{% block content %}
+<h1>Become a Donor</h1>
+<form method="post" class="card form">
+  <div class="grid">
+    <label>Full name
+      <input name="full_name" value="{{ form.get('full_name', '') }}" required>
+    </label>
+    <label>Gender
+      <select name="gender" required>
+        <option value="">Select</option>
+        {% for g in ['Male', 'Female', 'Other'] %}
+          <option {{ 'selected' if form.get('gender') == g }}>{{ g }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Age
+      <input type="number" name="age" min="18" max="60" value="{{ form.get('age', '') }}" required>
+    </label>
+    <label>Blood group
+      <select name="blood_group" required>
+        <option value="">Select</option>
+        {% for g in blood_groups %}
+          <option {{ 'selected' if form.get('blood_group') == g }}>{{ g }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Mobile number
+      <input name="mobile_number" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX" value="{{ form.get('mobile_number', '') }}" required>
+    </label>
+    <label>City
+      <input name="address" value="{{ form.get('address', '') }}" required>
+    </label>
+    <label>Email (optional)
+      <input type="email" name="email" value="{{ form.get('email', '') }}">
+    </label>
+    <label>Last donation date (optional)
+      <input type="date" name="last_donation_date" max="{{ today }}" value="{{ form.get('last_donation_date', '') }}">
+    </label>
+  </div>
+  <button class="btn" type="submit">Register</button>
+</form>
+{% endblock %}

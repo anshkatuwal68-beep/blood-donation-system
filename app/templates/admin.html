@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h1>Admin Panel</h1>
+
+<h2>Blood requests</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>#</th><th>Patient</th><th>Group</th><th>Units</th><th>Blood bank</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for r in reqs %}
+      <tr>
+        <td>{{ r.request_id }}</td>
+        <td>{{ r.patient_name }}</td>
+        <td><span class="pill">{{ r.blood_group }}</span></td>
+        <td>{{ r.units_required }}</td>
+        <td>{{ banks[r.bloodbank_id].bloodbank_name }}</td>
+        <td><span class="badge {{ r.status|lower }}">{{ r.status }}</span></td>
+        <td class="actions">
+          {% if r.status == 'Pending' %}
+            <form method="post" action="{{ url_for('update_request', request_id=r.request_id, action='complete') }}"><button class="btn small">Complete</button></form>
+            <form method="post" action="{{ url_for('update_request', request_id=r.request_id, action='cancel') }}"><button class="btn small btn-outline">Cancel</button></form>
+          {% else %}-{% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Donors</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Group</th><th>City</th><th>Phone</th><th>Eligible</th><th></th></tr></thead>
+    <tbody>
+    {% for d in donors %}
+      <tr>
+        <td>{{ d.donor_id }}</td>
+        <td>{{ d.full_name }}</td>
+        <td>{{ d.age }}</td>
+        <td><span class="pill">{{ d.blood_group }}</span></td>
+        <td>{{ d.address }}</td>
+        <td>{{ d.mobile_number }}</td>
+        <td>{{ 'Yes' if d.eligible else 'No' }}</td>
+        <td>
+          <form method="post" action="{{ url_for('delete_donor', donor_id=d.donor_id) }}" onsubmit="return confirm('Delete {{ d.full_name }}?');">
+            <button class="btn small btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

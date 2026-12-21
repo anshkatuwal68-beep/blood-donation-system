@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Find Donors{% endblock %}
+{% block content %}
+<h1>Find Donors</h1>
+<form method="get" class="card form">
+  <div class="grid">
+    <label>Blood group needed
+      <select name="blood_group">
+        <option value="">Any</option>
+        {% for g in blood_groups %}
+          <option {{ 'selected' if bg == g }}>{{ g }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>City
+      <input name="city" placeholder="e.g. Kathmandu" value="{{ city }}">
+    </label>
+  </div>
+  <label class="check"><input type="checkbox" name="compatible" {{ 'checked' if compatible }}> Include compatible groups (for example O- can give to everyone)</label>
+  <label class="check"><input type="checkbox" name="show_all" {{ 'checked' if show_all }}> Also show donors who cannot donate yet</label>
+  <button class="btn" type="submit">Search</button>
+</form>
+
+{% if searched %}
+  {% if bg and compatible %}
+    <p class="muted">A patient with <strong>{{ bg }}</strong> can receive blood from: {{ compat_map[bg]|join(', ') }}.</p>
+  {% endif %}
+  <p><strong>{{ results|length }}</strong> donor(s) found.</p>
+  {% if results %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Name</th><th>Blood group</th><th>City</th><th>Phone</th><th>Last donated</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for d in results %}
+        <tr>
+          <td>{{ d.full_name }}</td>
+          <td><span class="pill">{{ d.blood_group }}</span></td>
+          <td>{{ d.address }}</td>
+          <td>{{ d.mobile_number }}</td>
+          <td>{{ d.last_donation_date.strftime('%d %b %Y') if d.last_donation_date else 'Never' }}</td>
+          <td>{% if d.eligible %}<span class="badge ok">Eligible</span>{% else %}<span class="badge no" title="{{ d.reason }}">{{ d.reason }}</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="card muted">No donors match. Try another city, include compatible groups, or show donors who cannot donate yet.</div>
+  {% endif %}
+{% endif %}
+{% endblock %}

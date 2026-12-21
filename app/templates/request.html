@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Request Blood{% endblock %}
+{% block content %}
+<h1>Request Blood</h1>
+<form method="post" class="card form">
+  <div class="grid">
+    <label>Patient name
+      <input name="patient_name" value="{{ form.get('patient_name', '') }}" required>
+    </label>
+    <label>Blood group needed
+      <select name="blood_group" required>
+        <option value="">Select</option>
+        {% for g in blood_groups %}
+          <option {{ 'selected' if form.get('blood_group') == g }}>{{ g }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Units required
+      <input type="number" name="units_required" min="1" max="10" value="{{ form.get('units_required', '1') }}" required>
+    </label>
+    <label>Blood bank
+      <select name="bloodbank_id" required>
+        <option value="">Select</option>
+        {% for b in banks %}
+          <option value="{{ b.bloodbank_id }}" {{ 'selected' if form.get('bloodbank_id') == b.bloodbank_id|string }}>{{ b.bloodbank_name }} ({{ b.city }})</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  <button class="btn" type="submit">Submit request</button>
+</form>
+<p class="muted">After you submit, we show eligible donors who can give to your blood group.</p>
+{% endblock %}
